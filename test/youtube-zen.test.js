@@ -18,15 +18,16 @@ function createElement({ title, hasShort = false, hidden = false } = {}) {
   };
 }
 
-test("hides Shorts sections by title, link, and shelf element", () => {
+test("hides Shorts and memberships sections by title, link, and shelf element", () => {
   const byTitle = createElement({ title: " Shorts " });
   const byLink = createElement({ hasShort: true });
+  const memberships = createElement({ title: "Get more from memberships" });
   const regular = createElement({ title: "News" });
   const shelf = createElement();
   const doc = {
     querySelectorAll(selector) {
       return selector === "ytd-rich-section-renderer"
-        ? [byTitle, byLink, regular]
+        ? [byTitle, byLink, memberships, regular]
         : [shelf];
     }
   };
@@ -35,6 +36,7 @@ test("hides Shorts sections by title, link, and shelf element", () => {
 
   assert.equal(byTitle.hidden, true);
   assert.equal(byLink.hidden, true);
+  assert.equal(memberships.hidden, true);
   assert.equal(regular.hidden, false);
   assert.equal(shelf.hidden, true);
 });

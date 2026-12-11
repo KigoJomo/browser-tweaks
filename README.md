@@ -7,7 +7,7 @@ A single WebExtension for the browser fixes I kept rebuilding one at a time.
 | Tabs opened from links | Focuses the new tab without stealing focus for unrelated background tabs |
 | GitHub | Opens external links in a new tab |
 | GitHub repositories | Adds `Releases` beside `Code` |
-| YouTube | Removes Shorts shelves |
+| YouTube | Removes Shorts and "Get more from memberships" shelves |
 | Google Search | Uses `h`, `j`, `k`, and `l` to focus search, move between results, and open the selected result |
 | fast.com | Replaces the default light page with a dark theme |
 
