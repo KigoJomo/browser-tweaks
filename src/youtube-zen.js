@@ -15,10 +15,12 @@
       if (section.hidden) continue;
 
       const title = section.querySelector("#title, ytd-section-title-renderer");
-      const isShortsTitle = title?.textContent?.trim().toLowerCase() === "shorts";
+      const titleText = title?.textContent?.trim().toLowerCase() ?? "";
+      const isShortsTitle = titleText === "shorts";
+      const isMembershipsPromo = titleText.includes("memberships");
       const containsShort = section.querySelector('a[href^="/shorts/"]');
 
-      if (isShortsTitle || containsShort) {
+      if (isShortsTitle || isMembershipsPromo || containsShort) {
         section.hidden = true;
       }
     }
